@@ -21,7 +21,7 @@
    LAYOUT: full-screen 3D, inventory top-left, menu top-right, joystick under the left thumb, action button under the right */
 :root{--ink:#fff4e0;--gold:#ffd23f}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#1c1418;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1c1418;overflow:hidden;touch-action:none;-webkit-touch-callout:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{font:16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink)}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 50% 60%,#4a2a1c,#1c1418 70%);font:400 34px 'Jersey 10',monospace;color:var(--gold);z-index:5;text-align:center;padding:20px}
@@ -153,9 +153,9 @@ body:has(#stw) #tip{bottom:auto;top:calc(max(8px,env(safe-area-inset-top)) + 44p
 #ctitle h1{font:400 clamp(54px,11vw,110px)/1 'Jersey 10',monospace;color:#ffd23f;text-shadow:0 0 24px #ff8a2a,0 4px 0 #6a2a10;margin:0}#ctitle p{color:#fff7ec;font:700 clamp(16px,2.6vw,22px) Nunito,sans-serif;margin:6px 0 14px;text-shadow:0 2px 6px #000}
 #ctitle em{color:#fff7ec;font:700 18px Nunito,sans-serif;opacity:0;font-style:normal;background:rgba(20,14,22,.6);padding:6px 16px;border-radius:999px}#ctitle.tap em{opacity:1;animation:pls 1.2s infinite}@keyframes pls{50%{transform:scale(1.07)}}
 body.cin #act,body.cin #dodge,body.cin #lv,body.cin #hud,body.cin #tip,body.cin #jhint,body.cin #steps,body.cin #boss,body.cin #gz,body.cin #pop{visibility:hidden}
-#hud,#act,#dodge,#tip,#pop,#steps,#boss,#sheet,#panel,#cine #skip{zoom:var(--uz,1)}#tip{max-width:calc(52vw / var(--uz,1))!important}
+#hud,#act,#dodge,#tip,#pop,#steps,#boss,#sheet,#panel,#cine #skip{zoom:var(--uz,1)}html.big #tip{max-width:calc(52vw / var(--uz,1))!important}
 @media (min-height:600px) and (min-width:900px){#cap{width:min(860px,76vw);font-size:23px;padding:12px 22px 14px}#cap b{font-size:28px}}
-#rot{display:none!important}#rot2{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1c1418f2;color:#fff7ec;font:700 22px/1.3 Nunito,sans-serif;text-align:center;padding:30px}
+#rot2{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#1c1418f2;color:#fff7ec;font:700 22px/1.3 Nunito,sans-serif;text-align:center;padding:30px}
 #rot2 svg{width:110px;height:110px;animation:rotd 2.2s ease-in-out infinite}@keyframes rotd{0%,20%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}#rot2 b{font:400 44px/1 'Jersey 10',monospace;color:#ffd23f}
 body.port #rot2{display:flex}
 @media (min-height:600px) and (min-width:600px){.bub{font-size:19px;max-width:380px;padding:8px 14px}.bub b{font-size:23px}#joy{width:130px;height:130px;margin:-65px 0 0 -65px}}
@@ -1744,7 +1744,7 @@ addEventListener('pointerup',e=>{SC[scene].up&&SC[scene].up(e.clientX,e.clientY,
 addEventListener('pointercancel',e=>{SC[scene].up&&SC[scene].up(e.clientX,e.clientY,e)});
 addEventListener('keydown',e=>{if(panel.classList.contains('show'))return;const k=e.key.length===1?e.key.toLowerCase():e.key;keys.add(k);if(k===' '||k==='e'||k==='Enter'){e.preventDefault();if(e.repeat)return;au();if(SC[scene].combat)actHeld=true;SC[scene].act&&SC[scene].act()}if((k==='Shift'||k==='q')&&!e.repeat&&SC[scene].dodgeAct){dodgeHeld=true;SC[scene].dodgeAct()}});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(k);if((k===' '||k==='e'||k==='Enter')&&actHeld){actHeld=false;SC[scene].release&&SC[scene].release()}if(k==='Shift'||k==='q')dodgeHeld=false});
-function fit(){R.setSize(innerWidth,innerHeight,false);comp.setSize(innerWidth,innerHeight);for(const c of[wCam,fCam,vCam,aCam,wdCam,...RCAMS]){c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}const W0=innerWidth,H0=innerHeight;document.body.classList.toggle('port',H0>W0*1.1);document.documentElement.style.setProperty('--uz',String(Math.round(cl(Math.min(W0,H0)/430,1,1.6)*100)/100));if(ORDER.includes(scene))shot(scene,true)}
+function fit(){R.setSize(innerWidth,innerHeight,false);comp.setSize(innerWidth,innerHeight);for(const c of[wCam,fCam,vCam,aCam,wdCam,...RCAMS]){c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix()}const W0=innerWidth,H0=innerHeight,big=Math.min(W0,H0)>=600;document.documentElement.classList.toggle('big',big);document.body.classList.toggle('port',big&&H0>W0*1.1);$('rot').style.display=!big&&H0>W0*1.1?'block':'none';document.documentElement.style.setProperty('--uz',String(big?Math.round(cl(Math.min(W0,H0)/430,1,1.6)*100)/100:1));if(ORDER.includes(scene))shot(scene,true)}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});document.addEventListener('contextmenu',e=>e.preventDefault());
 let last=performance.now();
 let titleOn=true;
